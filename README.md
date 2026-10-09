@@ -100,3 +100,7 @@ focus, in which case the first `esc` leaves the field and the second closes the 
 | [CLI](docs/cli.md) | Every `alienwarectl` verb |
 | [Key map](docs/KEYMAP.txt) | The measured keyboard index map |
 | [Development](docs/development.md) | Tests and releases |
+
+## Community
+
+Questions, ideas, or want to show off your setup? Join the [xyzlab.dev Discord](https://discord.gg/eUb9CyuqHC).
