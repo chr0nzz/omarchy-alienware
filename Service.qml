@@ -18,6 +18,8 @@ Item {
   readonly property string pluginDir: Model.pluginDir(Quickshell.env("XDG_CONFIG_HOME"), home, pluginId)
   readonly property string installScript: pluginDir ? pluginDir + "/scripts/install-helper.sh" : ""
   readonly property string statePath: stateDir + "/state.json"
+  readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ""
+  readonly property string profileMarkerPath: runtimeDir ? runtimeDir + "/omarchy-alienware.profile-restored" : ""
 
   readonly property var defaults: manifest && manifest.barWidget && manifest.barWidget.defaults ? manifest.barWidget.defaults : ({})
   readonly property var settings: resolveSettings(shell ? (shell.barConfig || shell.shellConfig) : null)
@@ -118,6 +120,8 @@ Item {
   property bool keyboardRestored: false
   property int kbdRestoreTries: 0
   property string profileBeforeSleep: ""
+  property string savedProfile: ""
+  property bool profileBootChecked: false
   property bool muteSync: true
   property string muteColor: "FF0000"
   property bool sinkMuted: false
@@ -176,6 +180,7 @@ Item {
     curveHysteresis = parsed.curve.hysteresis
     curveCpu = parsed.curve.cpu
     curveGpu = parsed.curve.gpu
+    savedProfile = parsed.profile
     if (!stateLoaded) {
       stateLoaded = true
       poll()
@@ -232,6 +237,7 @@ Item {
       lightsOn: lightsOn,
       themeSync: themeSync,
       batterySync: batterySync,
+      profile: savedProfile,
       curve: { interval: curveInterval, hysteresis: curveHysteresis, cpu: curveCpu, gpu: curveGpu }
     })))
   }
@@ -975,6 +981,38 @@ Item {
     repeat: false
     onTriggered: sleepMonitor.running = true
   }
+
+  FileView {
+    id: profileMarker
+    path: root.stateLoaded && root.profileMarkerPath ? root.profileMarkerPath : ""
+    printErrors: false
+    onLoaded: root.profileBootChecked = true
+    onLoadFailed: root.restoreSavedProfileOnce()
+  }
+
+  onStateLoadedChanged: if (stateLoaded && !profileMarkerPath) profileBootChecked = true
+
+  function restoreSavedProfileOnce() {
+    if (profileBootChecked) return
+    if (savedProfile) {
+      resumeAt = Date.now()
+      profileRestoreTries = 0
+      profileBeforeSleep = savedProfile
+    }
+    profileMarker.setText(String(Date.now()) + "\n")
+    profileBootChecked = true
+  }
+
+  function rememberProfile() {
+    if (!stateLoaded || !profileBootChecked) return
+    if (!Model.shouldRememberProfile(profileCurrent, savedProfile, profileBeforeSleep !== "")) return
+    savedProfile = profileCurrent
+    scheduleSave()
+  }
+
+  onProfileCurrentChanged: rememberProfile()
+  onProfileBootCheckedChanged: rememberProfile()
+  onProfileBeforeSleepChanged: rememberProfile()
 
   Timer {
     id: profileRestoreRetry

@@ -517,6 +517,17 @@ function shouldRestoreProfile(wanted, current, lastGoodAt, resumeAt) {
   return want !== have
 }
 
+function normalizeProfileName(raw) {
+  var name = String(raw === undefined || raw === null ? "" : raw).trim().toLowerCase()
+  return /^[a-z0-9-]{1,32}$/.test(name) ? name : ""
+}
+
+function shouldRememberProfile(current, saved, restoring) {
+  var have = normalizeProfileName(current)
+  if (!have || restoring === true) return false
+  return have !== normalizeProfileName(saved)
+}
+
 function parseMuteState(text) {
   var s = String(text === undefined || text === null ? "" : text)
   var m = s.match(/Volume:\s*([0-9]*\.?[0-9]+)/)
@@ -1410,6 +1421,7 @@ function parseState(raw) {
     lightsOn: src.lightsOn !== false,
     themeSync: src.themeSync === true,
     batterySync: src.batterySync !== false,
+    profile: normalizeProfileName(src.profile),
     curve: {
       interval: clampInterval(src.curve && src.curve.interval),
       hysteresis: clampHysteresis(src.curve && src.curve.hysteresis),
@@ -1433,6 +1445,7 @@ function buildStatePayload(state) {
     lightsOn: src.lightsOn !== false,
     themeSync: src.themeSync === true,
     batterySync: src.batterySync !== false,
+    profile: normalizeProfileName(src.profile),
     curve: buildCurvePayload(
       src.curve ? src.curve.interval : 2,
       src.curve ? src.curve.hysteresis : 3,

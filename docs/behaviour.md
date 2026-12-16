@@ -15,12 +15,21 @@ PrepareForSleep signal over dbus-monitor and, on the resume edge, calls reload()
 restore latches and re-applies the saved chassis and keyboard colours. The existing retry ladders
 cover the window where the USB devices have not finished re-enumerating yet.
 
-The thermal profile is restored the same way, but by snapshot rather than by preference. On the
-pre-sleep edge the plugin records whatever profile sysfs currently reports. On resume it waits for a
-status poll newer than the resume, and if the profile has drifted it writes the snapshot back, then
-keeps checking every 2 seconds for 8 tries so it lands after power-profiles-daemon rather than
-before it. It stores no desired profile and asserts nothing on a cold start, so changing the profile
-with powerprofilesctl or the Omarchy menu is never fought.
+The thermal profile is restored the same way. On the pre-sleep edge the plugin records whatever
+profile sysfs currently reports. On resume it waits for a status poll newer than the resume, and if
+the profile has drifted it writes the snapshot back, then keeps checking every 2 seconds for 8 tries
+so it lands after power-profiles-daemon rather than before it.
+
+## Thermal mode across reboots
+
+The plugin remembers the last thermal mode in `state.json`. Whatever sysfs settles on becomes the
+saved mode, whether it was changed from the panel, the bar, `alienwarectl`, the Omarchy menu or
+powerprofilesctl, except while a restore is in flight.
+
+Once per login session the saved mode is written back through the same 8 try ladder as resume, so it
+lands after power-profiles-daemon has applied its own boot choice. A marker in `$XDG_RUNTIME_DIR`
+records that this has happened, so restarting the shell mid-session never reasserts an old mode and
+later changes from other tools are not fought.
 
 ## Mute indicator
 
@@ -40,8 +49,8 @@ power-profiles-daemon exposes three of the six profiles and re-applies its own c
 and on AC changes.
 
 This plugin treats sysfs as authoritative and leaves the daemon running. It restores the profile
-across a suspend by snapshotting it beforehand, as described above, and gives up after 8 tries
-rather than fighting forever. If profiles still revert, mask it:
+across a suspend and after a reboot, as described above, and gives up after 8 tries rather than
+fighting forever. If profiles still revert, mask it:
 
 ```
 systemctl mask power-profiles-daemon

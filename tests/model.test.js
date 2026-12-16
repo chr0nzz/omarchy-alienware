@@ -1665,3 +1665,25 @@ test("normalizeGpu carries the asleep flag and the bar shows it", () => {
   const asleep = status({ gpu: { available: false, asleep: true } })
   assert.equal(Model.barView(asleep, "ok", "gpuPower", 90).segments[0].text, "zz")
 })
+
+test("parseState and buildStatePayload round trip the saved thermal profile", () => {
+  const saved = Model.buildStatePayload({ profile: "performance" })
+  assert.equal(saved.profile, "performance")
+  assert.equal(Model.parseState(JSON.stringify(saved)).profile, "performance")
+  assert.equal(Model.parseState(JSON.stringify({ profile: "Balanced-Performance" })).profile, "balanced-performance")
+})
+
+test("parseState treats a missing or garbage profile as none saved", () => {
+  assert.equal(Model.parseState("{broken").profile, "")
+  assert.equal(Model.parseState(JSON.stringify({ version: 2 })).profile, "")
+  assert.equal(Model.parseState(JSON.stringify({ profile: "rm -rf /" })).profile, "")
+  assert.equal(Model.parseState(JSON.stringify({ profile: 7 })).profile, "7")
+})
+
+test("shouldRememberProfile saves a changed mode unless a restore is in flight", () => {
+  assert.equal(Model.shouldRememberProfile("performance", "quiet", false), true)
+  assert.equal(Model.shouldRememberProfile("performance", "", false), true)
+  assert.equal(Model.shouldRememberProfile("performance", "performance", false), false)
+  assert.equal(Model.shouldRememberProfile("", "quiet", false), false)
+  assert.equal(Model.shouldRememberProfile("performance", "quiet", true), false)
+})
