@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -28,9 +29,9 @@ BarWidget {
   readonly property bool wide: view.segments.length > 1 || hasText
 
   function segmentColor(seg) {
-    if (seg.alert) return root.bar ? root.bar.urgent : Color.urgent
+    if (seg.alert) return root.bar ? root.bar.urgent : Commons.Color.urgent
     if (root.unavailable || root.muted) return Qt.darker(button.foreground, 1.6)
-    if (seg.id === "logo" && service && service.curveActive) return Color.accent
+    if (seg.id === "logo" && service && service.curveActive) return Commons.Color.accent
     return button.foreground
   }
 

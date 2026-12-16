@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 Item {
@@ -131,7 +132,7 @@ Item {
   property string actionStatus: ""
   property bool actionError: false
 
-  readonly property string themeHex: Model.colorToHex(Color.accent)
+  readonly property string themeHex: Model.colorToHex(Commons.Color.accent)
   property string themePaletteText: ""
   readonly property var themeSwatches: Model.themeSwatches(themePaletteText)
 

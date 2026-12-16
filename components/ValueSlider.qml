@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -14,10 +15,10 @@ Item {
   property real stepSize: 1
   property bool editable: true
   property bool focused: false
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property color dim: Qt.darker(fg, 1.5)
-  property color accentColor: Color.accent
-  property color fillColor: Qt.darker(Color.accent, 1.3)
+  property color accentColor: Commons.Color.accent
+  property color fillColor: Qt.darker(Commons.Color.accent, 1.3)
   property string fontFamily: Style.font.family
 
   readonly property real span: Math.max(0.0001, to - from)

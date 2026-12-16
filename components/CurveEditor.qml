@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -11,10 +12,10 @@ Item {
   property var currentTemp: null
   property int selectedIndex: 0
   property bool editable: true
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property color dim: Qt.darker(fg, 1.5)
-  property color accent: Color.accent
-  property color alertColor: Color.urgent
+  property color accent: Commons.Color.accent
+  property color alertColor: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   readonly property var list: Model.toList(points)

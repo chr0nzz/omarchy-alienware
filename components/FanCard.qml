@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -9,10 +10,10 @@ Rectangle {
   property var fan: null
   property var temp: null
   property bool stale: false
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property color dim: Qt.darker(fg, 1.5)
-  property color accent: Color.accent
-  property color alertColor: Color.urgent
+  property color accent: Commons.Color.accent
+  property color alertColor: Commons.Color.urgent
   property int hotTemp: 90
   property string fontFamily: Style.font.family
 

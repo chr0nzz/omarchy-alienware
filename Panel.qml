@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "components/RgbSubTab.js" as RgbSubTab
@@ -73,10 +74,10 @@ Panel {
     }
   }
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.5)
-  readonly property color urgentColor: bar ? bar.urgent : Color.urgent
-  readonly property color accent: Color.accent
+  readonly property color urgentColor: bar ? bar.urgent : Commons.Color.urgent
+  readonly property color accent: Commons.Color.accent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property var tabs: [
@@ -1401,7 +1402,7 @@ Panel {
               width: previewRow.implicitWidth + Style.space(20)
               height: previewRow.implicitHeight + Style.space(10)
               radius: Math.max(Style.cornerRadius, Style.space(3))
-              color: root.bar ? root.bar.background : Color.background
+              color: root.bar ? root.bar.background : Commons.Color.background
               border.color: Util.alpha(root.fg, 0.2)
               border.width: Style.normalBorderWidth
 

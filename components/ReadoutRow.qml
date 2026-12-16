@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Item {
@@ -10,9 +11,9 @@ Item {
   property string note: ""
   property bool muted: false
   property bool alert: false
-  property color fg: Color.foreground
+  property color fg: Commons.Color.foreground
   property color dim: Qt.darker(fg, 1.5)
-  property color alertColor: Color.urgent
+  property color alertColor: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   implicitHeight: Math.max(labelText.implicitHeight, valueText.implicitHeight) + (noteText.text !== "" ? noteText.implicitHeight + Style.space(2) : 0)
