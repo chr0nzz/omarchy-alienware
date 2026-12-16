@@ -101,6 +101,12 @@ focus, in which case the first `esc` leaves the field and the second closes the 
 | [Key map](docs/KEYMAP.txt) | The measured keyboard index map |
 | [Development](docs/development.md) | Tests and releases |
 
+## Credits
+
+| | |
+|---|---|
+| [Iain McConnell](https://github.com/ilmcconnell) | Thermal mode across reboots and the Qt 6.12 colour fix, from [omarchy-alienware-plus-fx](https://github.com/ilmcconnell/omarchy-alienware-plus-fx) |
+
 ## Community
 
 Questions, ideas, or want to show off your setup? Join the [xyzlab.dev Discord](https://discord.gg/eUb9CyuqHC).
