@@ -13,9 +13,9 @@ optdepends=(
 )
 backup=()
 options=('!lto')
-_commit=978f11f60d30f87f701e37a7011150895c2b7b0c
+_commit=ef3f93c44ae5c6ad16855530b6d81235f337590d
 source=("${pkgname}-${_commit}.tar.gz::${url}/archive/${_commit}.tar.gz")
-sha256sums=('bf6bb930eb94ab6a01bfeb738c40481a21321c9a44644c08ccc3aa13839f7eba')
+sha256sums=('f00401500b0b8307d89ce02c636880b073e061a3c53167497be1e95410c73809')
 
 install=omarchy-alienware.install
 
